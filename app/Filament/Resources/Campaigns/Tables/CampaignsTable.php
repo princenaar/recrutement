@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Campaigns\Tables;
 
+use App\Filament\Exports\CampaignExporter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -13,6 +14,7 @@ class CampaignsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->headerActions([CampaignExporter::action('campagnes')])
             ->columns([
                 TextColumn::make('title')
                     ->label('Campagne')
