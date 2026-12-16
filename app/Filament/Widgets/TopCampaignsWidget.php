@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Exports\TopCampaignExporter;
 use App\Models\Campaign;
 use App\Models\Submission;
 use Filament\Tables\Columns\TextColumn;
@@ -80,6 +81,7 @@ class TopCampaignsWidget extends TableWidget
                 )
                 ->orderByDesc('submitted_submissions_count')
                 ->limit(5))
+            ->headerActions([TopCampaignExporter::action('campagnes-actives')])
             ->columns([
                 TextColumn::make('title')
                     ->label('Campagne')

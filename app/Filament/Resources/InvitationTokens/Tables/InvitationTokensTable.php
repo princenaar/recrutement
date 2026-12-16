@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\InvitationTokens\Tables;
 
 use App\Enums\InvitationChannel;
+use App\Filament\Exports\InvitationTokenExporter;
 use App\Models\InvitationToken;
 use App\Services\InvitationService;
 use Filament\Actions\Action;
@@ -17,6 +18,7 @@ class InvitationTokensTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->headerActions([InvitationTokenExporter::action('invitations')])
             ->columns([
                 TextColumn::make('agent.matricule')
                     ->label('Matricule')

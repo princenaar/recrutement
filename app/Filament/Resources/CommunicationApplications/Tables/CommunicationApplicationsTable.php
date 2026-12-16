@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CommunicationApplications\Tables;
 
+use App\Filament\Exports\CommunicationApplicationExporter;
 use App\Support\CommunicationCall;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
@@ -13,6 +14,7 @@ class CommunicationApplicationsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->headerActions([CommunicationApplicationExporter::action('candidatures-communication')])
             ->columns([
                 TextColumn::make('full_name')
                     ->label('Candidat')

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Campaigns\RelationManagers;
 
 use App\Enums\PositionStatus;
+use App\Filament\Exports\PositionExporter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -62,6 +63,7 @@ class PositionsRelationManager extends RelationManager
                     ->counts('submissions'),
             ])
             ->headerActions([
+                PositionExporter::action('postes'),
                 CreateAction::make()->label('Ajouter un poste'),
             ])
             ->recordActions([
